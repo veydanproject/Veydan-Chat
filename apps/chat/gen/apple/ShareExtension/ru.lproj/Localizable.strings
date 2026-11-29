@@ -1,0 +1,23 @@
+/* SPDX-FileCopyrightText: 2026 Veydan Project */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms of the licence (its section 7): NOTICE.md */
+
+/* Расширение «Поделиться» в Veydan из другого приложения (ShareViewController.swift). */
+"share_title" = "Отправить в…";
+"share_cancel" = "Отмена";
+"share_send" = "Отправить";
+"share_files" = "Файлов: %d";
+"share_file" = "1 файл";
+"share_loading" = "Открываю Veydan Chat…";
+"share_no_chats" = "Пока некому отправить: нет контактов и групп.";
+"share_locked_title" = "Veydan Chat заблокирован";
+"share_locked_text" = "Введите PIN или пароль приложения.";
+"share_locked_field" = "PIN или пароль";
+"share_unlock" = "Открыть";
+"share_no_identity" = "Сначала настройте Veydan Chat.";
+"share_failed" = "Не удалось отправить";
+"share_preparing" = "Подготовка…";
+"share_uploading" = "Загрузка… %d%%";
+"share_sending" = "Отправка…";
+"share_done" = "Отправлено";
+"share_nothing" = "Нечего отправлять.";

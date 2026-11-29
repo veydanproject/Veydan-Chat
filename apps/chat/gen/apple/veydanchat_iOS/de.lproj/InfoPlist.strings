@@ -1,0 +1,11 @@
+/* SPDX-FileCopyrightText: 2026 Veydan Project */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Additional terms of the licence (its section 7): NOTICE.md */
+
+/* The reasons iOS shows in the permission dialogs, one per language of the
+   app; English is also the NS*UsageDescription of Info.plist
+   (apps/chat/Info.ios.plist), the fallback of every other language. */
+"NSCameraUsageDescription" = "QR-Codes scannen, Fotos und Videos für Chats aufnehmen und Videoanrufe führen";
+"NSMicrophoneUsageDescription" = "Sprachnachrichten aufnehmen und Anrufe führen";
+"NSPhotoLibraryUsageDescription" = "Fotos und Videos aus deiner Mediathek anhängen";
+"NSPhotoLibraryAddUsageDescription" = "Erhaltene Fotos und Videos in deiner Mediathek sichern";
