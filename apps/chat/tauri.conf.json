@@ -58,7 +58,7 @@
     "targets": "all",
     "createUpdaterArtifacts": true,
     "publisher": "Veydan Project",
-    "license": "LicenseRef-PolyForm-Perimeter-1.0.1",
+    "license": "AGPL-3.0-only",
     "copyright": "Copyright 2026 Veydan Project",
     "category": "Productivity",
     "longDescription": "Veydan Chat is a messenger on Nostr: direct messages and groups, end-to-end encrypted.",

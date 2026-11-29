@@ -13,7 +13,7 @@
   <a href="https://github.com/veydanproject/Veydan-Chat/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/veydanproject/Veydan-Chat?style=flat-square&color=7c3aed&label=release"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux%20·%20Android-0b0d14?style=flat-square">
   <img alt="Status" src="https://img.shields.io/badge/status-alpha-7c3aed?style=flat-square">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Perimeter-0b0d14?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-0b0d14?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -225,8 +225,9 @@ Copyright © 2026 **Veydan Project**.
 
 Developed by **Rookbeam Technologies LLC**, USA.
 
-Veydan Chat is **source-available** software under the
-[PolyForm Perimeter License 1.0.1](https://polyformproject.org/licenses/perimeter/1.0.1):
-see [`LICENSE`](LICENSE), a summary in [`LICENSE-SUMMARY.md`](LICENSE-SUMMARY.md)
+Veydan Chat is **free and open-source** software under the
+[GNU Affero General Public License, version 3](https://www.gnu.org/licenses/agpl-3.0.html) (`AGPL-3.0-only`):
+see [`LICENSE`](LICENSE), the copyright, the additional terms and the commercial
+licence in [`NOTICE.md`](NOTICE.md), a summary in [`LICENSE-SUMMARY.md`](LICENSE-SUMMARY.md)
 and the licences of what it is built from in
 [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md).
