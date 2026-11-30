@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">"Veydan Chat"</string>
-    <string name="main_activity_title">"Veydan Chat"</string>
+    <string name="app_name">"vChat"</string>
+    <string name="main_activity_title">"vChat"</string>
 </resources>

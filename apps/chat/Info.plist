@@ -6,5 +6,7 @@
   <string>Record voice messages</string>
   <key>NSCameraUsageDescription</key>
   <string>Take photos and videos for messages</string>
+  <key>LSHasLocalizedDisplayName</key>
+  <true/>
 </dict>
 </plist>

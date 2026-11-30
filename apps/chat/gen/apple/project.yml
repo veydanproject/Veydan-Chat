@@ -10,7 +10,7 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: Veydan Chat
+      PRODUCT_NAME: vChat
       PRODUCT_BUNDLE_IDENTIFIER: net.veydan.chat
 targetTemplates:
   app:
@@ -156,7 +156,7 @@ targets:
     info:
       path: ShareExtension/Info.plist
       properties:
-        CFBundleDisplayName: Veydan Chat
+        CFBundleDisplayName: vChat
         CFBundleShortVersionString: 5.2.3
         CFBundleVersion: "5.2.3"
         NSExtension:

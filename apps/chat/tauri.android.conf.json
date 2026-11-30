@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Veydan Chat",
+  "productName": "vChat",
   "identifier": "net.veydan.chat",
   "build": {
     "devUrl": "http://localhost:1490",
@@ -9,7 +9,7 @@
   "app": {
     "windows": [
       {
-        "title": "Veydan Chat",
+        "title": "vChat",
         "width": 420,
         "height": 860
       }

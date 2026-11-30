@@ -44,6 +44,7 @@
     "chat": {
       "kind": "product",
       "app": "apps/chat",
+      "label": "vChat",
       "tagline": {
         "en": "End-to-end encrypted chat on Nostr.",
         "ru": "Чат на Nostr со сквозным шифрованием.",
