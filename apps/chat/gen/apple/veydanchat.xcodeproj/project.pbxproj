@@ -365,6 +365,7 @@
 				01438E0433A2CA7D3BC1C613 /* Resources */,
 				9C6658B2EE617828603E2C63 /* Frameworks */,
 				52300AE4333A59083A3F5EE8 /* Embed Foundation Extensions */,
+				93F1005C0223D6532AAD85CA /* Sign The Share Extension */,
 			);
 			buildRules = (
 			);
@@ -487,6 +488,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "$SRCROOT/../../../../ui/node_modules/.bin/tauri ios xcode-script -v --platform ${PLATFORM_DISPLAY_NAME:?} --sdk-root ${SDKROOT:?} --framework-search-paths \"${FRAMEWORK_SEARCH_PATHS:?}\" --header-search-paths \"${HEADER_SEARCH_PATHS:?}\" --gcc-preprocessor-definitions \"${GCC_PREPROCESSOR_DEFINITIONS:-}\" --configuration ${CONFIGURATION:?} ${FORCE_COLOR} ${ARCHS:?}";
+		};
+		93F1005C0223D6532AAD85CA /* Sign The Share Extension */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Sign The Share Extension";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "[ \"${CODE_SIGNING_ALLOWED:-YES}\" = NO ] || exit 0\next=\"$TARGET_BUILD_DIR/$WRAPPER_NAME/PlugIns/VeydanShare.appex\"\n[ -d \"$ext\" ] || { echo \"error: $ext is not embedded\"; exit 1; }\n/usr/bin/codesign --force --sign - --timestamp=none --generate-entitlement-der \\\n  --entitlements \"$SRCROOT/ShareExtension/ShareExtension.entitlements\" \"$ext\"\necho \"share extension: signed ad hoc with its entitlements (the build signs nothing)\"\n";
 		};
 		F7077F52B7691245F579F956 /* Build Share Extension Rust */ = {
 			isa = PBXShellScriptBuildPhase;
