@@ -7873,7 +7873,7 @@ dependencies = [
 
 [[package]]
 name = "veydanchat"
-version = "5.2.3"
+version = "5.2.4"
 dependencies = [
  "serde_json",
  "tauri",
