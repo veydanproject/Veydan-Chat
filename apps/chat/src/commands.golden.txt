@@ -117,6 +117,8 @@ cloud_recovery_status cloud all
 cloud_redeem cloud all
 cloud_restore_peek cloud all
 cloud_restore_with_words cloud all
+cloud_retention_reset cloud all
+cloud_retention_set cloud all
 cloud_status cloud all
 cloud_trustees_check cloud all
 cloud_trustees_disable cloud all
