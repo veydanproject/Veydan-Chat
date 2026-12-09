@@ -4,7 +4,7 @@
 
 [package]
 name = "veydanchat"
-version = "5.2.5"
+version = "5.3.0"
 description = "Chat over Nostr: direct messages and groups, end-to-end encrypted"
 authors = ["Veydan Project"]
 edition = "2021"

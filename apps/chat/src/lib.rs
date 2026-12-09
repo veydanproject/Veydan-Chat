@@ -131,7 +131,8 @@ mod tests {
         tauri::async_runtime::block_on(registry.check_no_v1_blob_refs()).unwrap();
     }
 
-    /// The data file of Chat: the core's, the lock's and sync's tables and
+    /// The data file of Chat: the core's, the lock's and sync's tables, the
+    /// cloud's course of a re-creation of the sync vault (`recreate`), and
     /// the sync positions of the archive of the messenger, which keeps the
     /// rest of its data in a database of its own.
     #[test]
@@ -141,6 +142,6 @@ mod tests {
             .map(|schema| schema.module)
             .collect();
         names.sort_unstable();
-        assert_eq!(names, ["core", "lock", "messenger", "sync"]);
+        assert_eq!(names, ["cloud", "core", "lock", "messenger", "sync"]);
     }
 }

@@ -38,7 +38,10 @@
 - **No phone number, no sign-up.** Your account is a cryptographic key made
   on your device. Nobody issues it, and nobody can take it away.
 - **Encrypted end to end.** Messages, photos and voice notes are encrypted on
-  your device. The servers that carry them cannot read them.
+  your device. The servers that carry them cannot read them. Direct messages
+  with people whose app has it, and the keys of private groups, are also
+  sealed with post-quantum encryption, so those recorded today cannot be
+  opened later by breaking the classical encryption alone.
 - **No single company in the middle.** Chat runs on Nostr, an open network of
   relays. Use the Veydan servers, or only your own.
 - **Everything you expect from a messenger** — groups, channels, calls,
@@ -181,9 +184,26 @@ release.
 - **Calls** are encrypted end to end (DTLS-SRTP); a call node that relays
   them sees the addresses and the amount of traffic, never the voice or
   the picture.
-- **Your own servers.** Choose "My own servers" and the app sends nothing to
-  Veydan servers: only your relays, your media storage (S3 or Blossom) and,
-  if you want push, your push server.
+- **Post-quantum protection.** Direct messages with their files, and the
+  keys of private groups, are also sealed with ML-KEM-768 (the NIST standard
+  FIPS 203) next to the classical encryption; a call between two people with
+  updated apps uses a post-quantum key exchange too. It is on for everyone
+  from version 5.3.0 and covers what is sent from then on. A person on
+  another Nostr app, or on an older version, gets the classical encryption,
+  and their chat shows no protection mark; so does a group with such a
+  member. Public groups and channels are not covered; your public key and
+  signatures stay classical. The chat archive and the group keys kept by Veydan Cloud are
+  only as strong as the vault of each person in the chat: make yours anew
+  when the app offers. A new device of yours is confirmed once, from another
+  of your devices, with a key backup, or with the 12 recovery words when
+  their copy carries the protection ("Copies for recovery" in the app shows
+  it). [How it works](crates/pq/SCHEME.md).
+- **Your own servers.** Choose "My own servers" and your messages, files and
+  calls go to none of the Veydan servers: only to your relays, your media
+  storage (S3 or Blossom) and, if you want push, your push server. About
+  once a day the app still reads the signed list of app versions that must
+  be updated, from a Veydan server or from GitHub; that request carries no
+  key and nothing you wrote.
 - **Push notifications** (Android, optional): the push server learns which
   relays and groups to watch for you, and the push passes through Google;
   neither can read your messages — they only see that a message arrived, and
