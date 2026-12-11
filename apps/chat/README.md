@@ -133,11 +133,11 @@ The Android app has everything the desktop app has, plus push notifications.
 
 1. **Create your account** — a key made on your device, with a password for
    its encrypted backup copy. Or sign in with one you already have: from
-   another device by a QR code, with your 12 recovery words, through people
+   another device by a QR code, with your seed phrase, through people
    you trust, or by importing the key (`nsec`, or an encrypted `ncryptsec`).
 2. **Choose the servers** — the Veydan servers, or only your own relays.
 3. **Keep a way back.** With the Veydan servers you get a free Veydan
-   Cloud: write down the 12 recovery words, and choose trusted people if
+   Cloud: write down your seed phrase, and choose trusted people if
    you like. Without it, keep the encrypted backup of your key: there is no
    password reset.
 4. **Share your contact link** or QR code, and start talking.
@@ -179,8 +179,8 @@ release.
   anonymous blocks.
 - **Your key** stays on your device, inside the app's encrypted vault behind
   the app lock. Back it up as an encrypted `ncryptsec`. With Veydan Cloud, a
-  copy of your keys is kept for recovery in a form only your 12 recovery
-  words or your trusted people can open.
+  copy of your keys is kept for recovery in a form only your seed phrase
+  or your trusted people can open.
 - **Calls** are encrypted end to end (DTLS-SRTP); a call node that relays
   them sees the addresses and the amount of traffic, never the voice or
   the picture.
@@ -195,8 +195,8 @@ release.
   signatures stay classical. The chat archive and the group keys kept by Veydan Cloud are
   only as strong as the vault of each person in the chat: make yours anew
   when the app offers. A new device of yours is confirmed once, from another
-  of your devices, with a key backup, or with the 12 recovery words when
-  their copy carries the protection ("Copies for recovery" in the app shows
+  of your devices, with a key backup, or with your seed phrase when its
+  copy carries the protection ("Copies for recovery" in the app shows
   it). [How it works](crates/pq/SCHEME.md).
 - **Your own servers.** Choose "My own servers" and your messages, files and
   calls go to none of the Veydan servers: only to your relays, your media
