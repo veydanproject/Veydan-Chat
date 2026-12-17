@@ -1,18 +1,21 @@
 <p align="center">
-  <img src="docs/images/logo.png" width="112" alt="Veydan Chat logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo-light.svg" width="380" alt="The logo of Veydan Chat: People. Conversations. Privacy.">
+  </picture>
 </p>
 
 <h1 align="center">Veydan Chat</h1>
 
 <p align="center">
   <b>End-to-end encrypted chat on Nostr.</b><br>
+  <a href="#post-quantum-protection">Post-quantum protection</a> of direct messages, private groups, calls and your cloud vault.<br>
   No phone number, no central server: your identity is a key that only you hold.
 </p>
 
 <p align="center">
-  <a href="https://github.com/veydanproject/Veydan-Chat/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/veydanproject/Veydan-Chat?style=flat-square&color=7c3aed&label=release"></a>
+  <a href="https://github.com/veydanproject/Veydan-Chat/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/veydanproject/Veydan-Chat?style=flat-square&color=6a5acd&label=release"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux%20·%20Android-0b0d14?style=flat-square">
-  <img alt="Status" src="https://img.shields.io/badge/status-alpha-7c3aed?style=flat-square">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-0b0d14?style=flat-square"></a>
 </p>
 
@@ -22,6 +25,7 @@
 
 <p align="center">
   <a href="https://github.com/veydanproject/Veydan-Chat/releases/latest"><b>Download</b></a> ·
+  <a href="https://play.google.com/store/apps/details?id=net.veydan.chat">Google Play</a> ·
   <a href="#features">Features</a> ·
   <a href="#on-your-phone">On your phone</a> ·
   <a href="#privacy-and-encryption">Privacy</a> ·
@@ -30,7 +34,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.jpg">
-  <img alt="Veydan Chat: conversations on the computer and a group chat with photos on a phone" src="docs/images/hero-light.jpg">
+  <img alt="Veydan Chat: a conversation with a photo and a voice message on the computer, and a group chat on a phone" src="docs/images/hero-light.jpg">
 </picture>
 
 ## Why Veydan Chat
@@ -38,13 +42,16 @@
 - **No phone number, no sign-up.** Your account is a cryptographic key made
   on your device. Nobody issues it, and nobody can take it away.
 - **Encrypted end to end.** Messages, photos and voice notes are encrypted on
-  your device. The servers that carry them cannot read them. Direct messages
-  with people whose app has it, and the keys of private groups, are also
-  sealed with post-quantum encryption, so those recorded today cannot be
-  opened later by breaking the classical encryption alone.
+  your device. The servers that carry them cannot read them.
+- **Ready for quantum computers.** Direct messages, private groups and calls
+  between two people also use ML-KEM-768, a NIST standard, next to the
+  classical encryption, and your Veydan Cloud vault a post-quantum secret of
+  its own. With the protection on both sides, what is recorded today cannot
+  be opened later by breaking the classical encryption alone.
+  [What is covered](#post-quantum-protection).
 - **No single company in the middle.** Chat runs on Nostr, an open network of
   relays. Use the Veydan servers, or only your own.
-- **Everything you expect from a messenger** — groups, channels, calls,
+- **Everything you expect from a messenger** — groups, channels, calls, bots,
   photos, voice and video messages, reactions, replies, read receipts — on
   your computer and your phone.
 
@@ -54,16 +61,22 @@
 
 - **Replies, edits and reactions** — up to three emoji per message, with a
   full emoji picker.
+- **Formatted text** — select it while writing to make it bold, italic, a
+  quote or code, or write Markdown.
 - **Delivered and read** marks, **online** and **last seen** — each can be
   switched off, and then you stop seeing them for others too.
-- **Message requests** — the first message from someone new arrives as a
-  request: accept, decline or block.
+- **Message requests** — the first message from someone new waits in a
+  separate list: accept, decline or block. A person you invite with a link
+  or a QR code gets in without waiting.
+- **Safety code** — a person's card shows how your chat is encrypted and a
+  code to compare with them; the chat warns you if their key changes after
+  that.
 - **A private address book** on your device: add people by their key, a
   `name@domain` address or a contact link, with your own nickname and note.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-dm-dark.png">
-  <img alt="A conversation with a file, a voice message, reactions and read marks" src="docs/images/screen-dm-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-dm-dark.webp">
+  <img alt="A conversation with formatted text, a reply, a reaction and a photo" src="docs/images/screen-dm-light.webp">
 </picture>
 
 ### Groups
@@ -74,12 +87,14 @@
   you decide whether new members see earlier messages.
 - **Roles** — owner, admins, moderators; mute, remove or ban members, hand the
   group over, or disband it.
+- **Moderation** — choose who may write, set quiet hours, check messages
+  before they appear, and report a message, a person or a group.
 - A **new group key** every time someone is removed, so they cannot read what
   comes next.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-group-dark.png">
-  <img alt="A group chat: a reply, a voice message, a photo album and reactions" src="docs/images/screen-group-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-group-dark.webp">
+  <img alt="A group chat: a photo, a reply, a voice message and reactions" src="docs/images/screen-group-light.webp">
 </picture>
 
 ### Channels
@@ -88,6 +103,21 @@ Read and publish news with comments, reactions and pinned posts. Posts read
 like articles, with a title and Markdown formatting, and may carry photos,
 videos, voice messages and video circles. A channel can be split into
 sections, some of them for the team only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-channel-dark.webp">
+  <img alt="A channel: posts with a title, text and a photo" src="docs/images/screen-channel-light.webp">
+</picture>
+
+### Bots
+
+A bot is a contact like any other, in an encrypted chat of its own. It can
+put buttons under its messages: tap one to answer.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-bot-dark.webp">
+  <img alt="A bot with buttons under its messages" src="docs/images/screen-bot-light.webp">
+</picture>
 
 ### Calls
 
@@ -99,13 +129,13 @@ call node carries the packets only when a direct connection is not possible.
 
 Send **photos and albums**, **videos** and **files** of any kind, record
 **voice messages** and round **video messages** (hold to record, slide left
-to cancel). Large transfers can be paused and resumed. Every chat has its
-shared photos, links and voice messages in tabs.
+to cancel). Paste a picture into a chat, drop files on it, or share into it
+from any other app on your phone. Large transfers can be paused and resumed.
+Every chat has its shared photos, links and voice messages in tabs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-album-dark.png">
-  <img alt="A photo album in a conversation" src="docs/images/screen-album-light.png">
-</picture>
+You choose how long the files you send stay on the Veydan servers after
+their last download: from 3 days up to the limit of your plan. The copies on
+your devices stay.
 
 ### Notifications
 
@@ -122,11 +152,13 @@ from every server at once.
 
 ## On your phone
 
-The Android app has everything the desktop app has, plus push notifications.
+The Android app has the same chats, groups, channels and calls as the desktop
+app, plus push notifications. On an unfolded phone or a small tablet the list
+and the open chat stand side by side.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phones-dark.png">
-  <img alt="Veydan Chat on Android: the chat list, a conversation, a group and a photo album" src="docs/images/phones-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phones-dark.webp">
+  <img alt="Veydan Chat on Android: the chat list, a conversation, a group and a channel" src="docs/images/phones-light.webp">
 </picture>
 
 ## Getting started
@@ -146,6 +178,7 @@ The Android app has everything the desktop app has, plus push notifications.
 
 Get the latest version from the
 **[releases page](https://github.com/veydanproject/Veydan-Chat/releases/latest)**.
+Under its icon the app is called **vChat**.
 
 | Platform | What to download |
 |---|---|
@@ -153,19 +186,17 @@ Get the latest version from the
 | **macOS** — Apple Silicon | the `.dmg` marked `aarch64` |
 | **macOS** — Intel | the `.dmg` marked `x64` |
 | **Linux** (x64) | `.AppImage`, or `.deb` / `.rpm` for your distribution |
-| **Android** 8.0 and newer (64-bit ARM) | the `.apk` |
+| **Android** 8.0 and newer (64-bit ARM) | [Google Play](https://play.google.com/store/apps/details?id=net.veydan.chat), or the `.apk` |
+| **iPhone** | not on the App Store yet (the `.ipa` of a release is signed for the store: it does not install by itself). Until then the same chat is in [Veydan Space for iPhone](https://apps.apple.com/app/id6836577843) |
 
-If macOS refuses to open the app on the first launch, right-click it and
-choose **Open**. Push notifications on Android need Google Play services.
+The macOS app is signed with our Developer ID and notarized by Apple. Push
+notifications on Android need Google Play services.
 
 The app updates itself when a new version comes out. Installed from a
 `.deb` or `.rpm`? The app tells you about the new version, and you install it
-from the releases page.
+from the releases page. An app from a store is updated by the store.
 Every release comes with a short note of what is new, improved and fixed:
 read it on the releases page before you update.
-
-Veydan Chat is in **alpha**: expect it to keep changing from release to
-release.
 
 ## Privacy and encryption
 
@@ -184,20 +215,6 @@ release.
 - **Calls** are encrypted end to end (DTLS-SRTP); a call node that relays
   them sees the addresses and the amount of traffic, never the voice or
   the picture.
-- **Post-quantum protection.** Direct messages with their files, and the
-  keys of private groups, are also sealed with ML-KEM-768 (the NIST standard
-  FIPS 203) next to the classical encryption; a call between two people with
-  updated apps uses a post-quantum key exchange too. It is on for everyone
-  from version 5.3.0 and covers what is sent from then on. A person on
-  another Nostr app, or on an older version, gets the classical encryption,
-  and their chat shows no protection mark; so does a group with such a
-  member. Public groups and channels are not covered; your public key and
-  signatures stay classical. The chat archive and the group keys kept by Veydan Cloud are
-  only as strong as the vault of each person in the chat: make yours anew
-  when the app offers. A new device of yours is confirmed once, from another
-  of your devices, with a key backup, or with your seed phrase when its
-  copy carries the protection ("Copies for recovery" in the app shows
-  it). [How it works](crates/pq/SCHEME.md).
 - **Your own servers.** Choose "My own servers" and your messages, files and
   calls go to none of the Veydan servers: only to your relays, your media
   storage (S3 or Blossom) and, if you want push, your push server. About
@@ -223,6 +240,37 @@ release.
   private server woke it and when, never who wrote or what. Without push,
   messages of a private server arrive while the app runs.
 - **No telemetry.**
+
+### Post-quantum protection
+
+On for everyone from version 5.3.0, with no switch. ML-KEM-768 (the NIST
+standard FIPS 203) works together with the classical encryption: to open a
+message, both have to be broken.
+
+| What | Post-quantum protection |
+|---|---|
+| **Direct messages**, with their files, voice and reactions | yes, when the other person has version 5.3.0 or newer |
+| **Private groups** | yes, when every member has it: the key of the group is sealed this way to each of them, and the group shows the mark |
+| **Calls between two people** | yes, when both apps are updated |
+| **Group calls** in a private group | sound and picture are as protected as the key of the group |
+| **Veydan Cloud vault** | yes, its password is made from your post-quantum secret too; make an older vault anew when the app offers |
+| **Adding a device** | yes, your post-quantum secret never travels by a path that your account key alone opens |
+| **The app's connections to servers** | yes, when the server supports it |
+| **Public groups and channels** | no: a public group's key is in its link, and channels are not covered yet |
+| **Your public key and signatures** | no, they stay classical, as everywhere on Nostr |
+
+It covers what is sent from the moment both sides have it. A person on
+another Nostr app, or on an older version, gets the classical encryption, and
+their chat shows no protection mark; so does a group with such a member. The
+chat archive and the group keys kept in Veydan Cloud are only as strong as
+the vault of each person in the chat.
+
+A new device of yours is confirmed once: from another of your devices, with a
+key backup, or with your seed phrase when its copy carries the protection
+("Copies for recovery" in the app shows it).
+
+[How it works, and its limits](crates/pq/SCHEME.md). The scheme has not had
+an external audit yet.
 
 ## The Veydan family
 
